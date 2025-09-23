@@ -14,4 +14,8 @@
 
 class PermittedRoute < ApplicationRecord
   validates :carrier, :origin_iata, :destination_iata, presence: true
+
+  scope :by_carrier_and_route, ->(carrier, origin, destination) do
+    where(carrier: carrier, origin_iata: origin, destination_iata: destination)
+  end
 end

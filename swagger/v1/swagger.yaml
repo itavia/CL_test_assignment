@@ -1,0 +1,100 @@
+---
+openapi: 3.0.1
+info:
+  title: API V1
+  version: v1
+paths:
+  "/routes":
+    get:
+      summary: Search for flight routes
+      tags:
+      - Routes
+      parameters:
+      - name: carrier
+        in: query
+        required: true
+        description: Airline carrier code
+        schema:
+          type: string
+      - name: origin_iata
+        in: query
+        required: true
+        description: Origin airport IATA code
+        schema:
+          type: string
+      - name: destination_iata
+        in: query
+        required: true
+        description: Destination airport IATA code
+        schema:
+          type: string
+      - name: departure_from
+        in: query
+        required: true
+        description: Departure date from (YYYY-MM-DD)
+        schema:
+          type: string
+      - name: departure_to
+        in: query
+        required: true
+        description: Departure date to (YYYY-MM-DD)
+        schema:
+          type: string
+      responses:
+        '200':
+          description: routes not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  routes:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        origin_iata:
+                          type: string
+                        destination_iata:
+                          type: string
+                        departure_time:
+                          type: string
+                        arrival_time:
+                          type: string
+                        segments:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              carrier:
+                                type: string
+                              segment_number:
+                                type: string
+                              origin_iata:
+                                type: string
+                              destination_iata:
+                                type: string
+                              std:
+                                type: string
+                              sta:
+                                type: string
+                  message:
+                    type: string
+        '420':
+          description: invalid request - empty parameters
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  message:
+                    type: string
+servers:
+- url: https://{defaultHost}
+  variables:
+    defaultHost:
+      default: www.example.com
