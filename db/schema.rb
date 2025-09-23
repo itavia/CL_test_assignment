@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_28_091639) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_22_231754) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -22,6 +22,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_28_091639) do
     t.text "transfer_iata_codes", default: [], null: false, array: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["carrier"], name: "index_permitted_routes_on_carrier"
+    t.index ["destination_iata"], name: "index_permitted_routes_on_destination_iata"
+    t.index ["origin_iata"], name: "index_permitted_routes_on_origin_iata"
   end
 
   create_table "segments", force: :cascade do |t|
@@ -33,5 +36,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_28_091639) do
     t.datetime "sta"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["airline"], name: "index_segments_on_airline"
+    t.index ["destination_iata"], name: "index_segments_on_destination_iata"
+    t.index ["origin_iata"], name: "index_segments_on_origin_iata"
+    t.index ["sta"], name: "index_segments_on_sta"
+    t.index ["std"], name: "index_segments_on_std"
   end
 end

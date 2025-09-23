@@ -38,7 +38,10 @@ gem "thruster", require: false
 # CSV processing for seed data
 gem "csv"
 
+gem 'rswag'
 group :development, :test do
+  gem 'pry'
+  gem 'redis'
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
   gem "brakeman", require: false
   gem "rubocop-rails-omakase", require: false
