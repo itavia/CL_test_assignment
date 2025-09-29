@@ -38,12 +38,16 @@ gem "thruster", require: false
 # CSV processing for seed data
 gem "csv"
 
+gem 'active_interaction'
+gem 'memery'
+
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
   gem "brakeman", require: false
   gem "rubocop-rails-omakase", require: false
 
   gem 'factory_bot_rails'
+  gem 'byebug'
   gem 'rspec-rails'
 end
 
